@@ -8,11 +8,12 @@ const translations = {
     'nav.search': 'Search products...',
     'nav.cart': 'Cart',
     'nav.menu': 'Menu',
+    'nav.admin': 'Admin Panel',
 
     // Hero
     'hero.badge': '🔥 New Collection 2026',
     'hero.title1': 'SMART DEVICES.',
-    'hero.title2': 'UNCOMPROMISING',
+    'hero.title2': 'SMART',
     'hero.title3': 'ZONE.',
     'hero.desc': 'Discover cutting-edge technology that seamlessly integrates into your lifestyle. Premium quality, innovative design, uncompromised performance.',
     'hero.cta': 'DISCOVER PRODUCTS',
@@ -39,6 +40,19 @@ const translations = {
     // Categories
     'categories.title': 'Shop by Category',
 
+    // About Section
+    'about.badge': 'ABOUT US',
+    'about.title': 'Premium Tech Store Since 2019',
+    'about.tagline': 'Your trusted destination for cutting-edge technology and premium gadgets.',
+    'about.since': 'SINCE 2019',
+    'about.description': 'Smart Zone is a premium electronics retailer dedicated to bringing you the latest and greatest in smart technology. From flagship smartphones and immersive audio gear to cutting-edge wearables and smart accessories — we curate only the best. With thousands of happy customers worldwide, we pride ourselves on authentic products, competitive pricing, and lightning-fast customer support. Innovation isn\'t just what we sell — it\'s who we are.',
+    'about.feature1.title': 'Premium Quality Assurance',
+    'about.feature1.desc': 'Every product undergoes rigorous quality checks to ensure you receive only genuine, factory-sealed items with full warranty.',
+    'about.feature2.title': 'Industry-Leading Prices',
+    'about.feature2.desc': 'We work directly with authorized distributors to offer you the most competitive prices on the market — no middlemen, no markup.',
+    'about.feature3.title': 'Lightning-Fast Delivery',
+    'about.feature3.desc': 'Express shipping with real-time tracking on all orders. Most deliveries arrive within 2-3 business days worldwide.',
+
     // Why choose us
     'why.title': 'WHY CHOOSE',
     'why.brand': 'SMART ZONE',
@@ -60,6 +74,33 @@ const translations = {
     'newsletter.placeholder': 'Your email address',
     'newsletter.cta': 'Subscribe',
 
+    // Support Modal
+    'support.title': 'Contact Support',
+    'support.name': 'Your Name',
+    'support.email': 'Email Address',
+    'support.message': 'Your Message',
+    'support.send': 'Send Message',
+    'support.success': 'Sent successfully!',
+    'support.success.desc': 'Our team will get back to you within 24 hours.',
+    'support.close': 'Close',
+
+    // Admin Panel
+    'admin.title': 'Admin Panel',
+    'admin.tab.orders': 'Orders',
+    'admin.tab.support': 'Support',
+    'admin.tab.add': 'Add Product',
+    'admin.orders.empty': 'No orders yet',
+    'admin.orders.empty.desc': 'Orders will appear here after customers checkout.',
+    'admin.support.empty': 'No support messages yet',
+    'admin.support.empty.desc': 'Customer messages will appear here.',
+    'admin.add.name': 'Product Name',
+    'admin.add.price': 'Price ($)',
+    'admin.add.specs': 'Specs / Description',
+    'admin.add.image': 'Image URL (optional)',
+    'admin.add.cta': 'Add Product',
+    'admin.add.success': 'Product added successfully! It now appears in the store.',
+    'admin.new': 'New',
+
     // Footer
     'footer.desc': 'Your trusted destination for premium smart devices and technology solutions. Innovation meets excellence.',
     'footer.shop': 'Shop',
@@ -79,7 +120,7 @@ const translations = {
     'nav.wearables': 'Wearables',
     'nav.audio': 'Audio',
     'nav.accessories': 'Accessories',
-    
+
     // Customer Service
     'nav.customerservice': 'Customer Service',
     'nav.contactus': 'Contact Us Today',
@@ -88,7 +129,14 @@ const translations = {
     'bottom.products': 'Products',
     'bottom.search': 'Search',
     'bottom.support': 'Support',
-    'bottom.account': 'Account',
+
+    // Cart
+    'cart.checkout': 'Checkout',
+    'cart.success': 'Successfully ordered!',
+    'cart.success.desc': 'Your order has been placed. Thank you for shopping with Smart Zone!',
+    'cart.total': 'Total',
+    'cart.empty': 'Your cart is empty',
+    'cart.empty.desc': 'Add some products!',
 
     // Language
     'lang.en': 'English',
@@ -104,10 +152,11 @@ const translations = {
     'nav.search': 'Поиск товаров...',
     'nav.cart': 'Корзина',
     'nav.menu': 'Меню',
+    'nav.admin': 'Админ панель',
 
     'hero.badge': '🔥 Новая коллекция 2026',
     'hero.title1': 'УМНЫЕ УСТРОЙСТВА.',
-    'hero.title2': 'БЕЗ КОМПРОМИССОВ',
+    'hero.title2': 'СМАРТ',
     'hero.title3': 'ЗОНА.',
     'hero.desc': 'Откройте передовые технологии, которые легко интегрируются в ваш образ жизни. Премиум качество, инновационный дизайн, бескомпромиссная производительность.',
     'hero.cta': 'ПОСМОТРЕТЬ ТОВАРЫ',
@@ -131,6 +180,18 @@ const translations = {
 
     'categories.title': 'Категории',
 
+    'about.badge': 'О НАС',
+    'about.title': 'Премиум магазин технологий с 2019',
+    'about.tagline': 'Ваше надежное место для передовых технологий и премиальных гаджетов.',
+    'about.since': 'С 2019 ГОДА',
+    'about.description': 'Smart Zone — это премиальный магазин электроники, посвященный предоставлению вам новейших и лучших смарт-технологий. От флагманских смартфонов и иммерсивного аудио до передовых носимых устройств и умных аксессуаров — мы выбираем только лучшее. С тысячами довольных клиентов по всему миру мы гордимся аутентичными продуктами, конкурентоспособными ценами и молниеносной поддержкой клиентов. Инновации — это не просто то, что мы продаем, это то, кем мы являемся.',
+    'about.feature1.title': 'Гарантия качества',
+    'about.feature1.desc': 'Каждый продукт проходит тщательную проверку качества, чтобы вы получили только подлинные, запечатанные на заводе изделия с полной гарантией.',
+    'about.feature2.title': 'Лучшие цены',
+    'about.feature2.desc': 'Мы работаем напрямую с авторизованными дистрибьюторами, чтобы предложить вам самые конкурентоспособные цены на рынке.',
+    'about.feature3.title': 'Молниеносная доставка',
+    'about.feature3.desc': 'Экспресс-доставка с отслеживанием в реальном времени на все заказы. Большинство доставок прибывают в течение 2-3 рабочих дней по всему миру.',
+
     'why.title': 'ПОЧЕМУ',
     'why.brand': 'SMART ZONE',
     'why.subtitle': 'Мы стремимся обеспечить наилучший опыт с каждой вашей покупкой.',
@@ -149,6 +210,31 @@ const translations = {
     'newsletter.placeholder': 'Ваш email адрес',
     'newsletter.cta': 'Подписаться',
 
+    'support.title': 'Служба поддержки',
+    'support.name': 'Ваше имя',
+    'support.email': 'Email адрес',
+    'support.message': 'Ваше сообщение',
+    'support.send': 'Отправить',
+    'support.success': 'Отправлено успешно!',
+    'support.success.desc': 'Наша команда свяжется с вами в течение 24 часов.',
+    'support.close': 'Закрыть',
+
+    'admin.title': 'Панель администратора',
+    'admin.tab.orders': 'Заказы',
+    'admin.tab.support': 'Поддержка',
+    'admin.tab.add': 'Добавить товар',
+    'admin.orders.empty': 'Еще нет заказов',
+    'admin.orders.empty.desc': 'Заказы появятся после оформления покупки.',
+    'admin.support.empty': 'Нет сообщений',
+    'admin.support.empty.desc': 'Сообщения клиентов появятся здесь.',
+    'admin.add.name': 'Название товара',
+    'admin.add.price': 'Цена ($)',
+    'admin.add.specs': 'Характеристики',
+    'admin.add.image': 'URL изображения (необязательно)',
+    'admin.add.cta': 'Добавить товар',
+    'admin.add.success': 'Товар успешно добавлен! Он появится в магазине.',
+    'admin.new': 'Новый',
+
     'footer.desc': 'Ваше надежное место для премиальных умных устройств и технологических решений. Инновации встречаются с совершенством.',
     'footer.shop': 'Магазин',
     'footer.support': 'Поддержка',
@@ -166,14 +252,20 @@ const translations = {
     'nav.wearables': 'Носимые устройства',
     'nav.audio': 'Аудио',
     'nav.accessories': 'Аксессуары',
-    
+
     'nav.customerservice': 'Обслуживание клиентов',
     'nav.contactus': 'Свяжитесь с нами',
 
     'bottom.products': 'Товары',
     'bottom.search': 'Поиск',
     'bottom.support': 'Поддержка',
-    'bottom.account': 'Аккаунт',
+
+    'cart.checkout': 'Оформить заказ',
+    'cart.success': 'Успешно оформлено!',
+    'cart.success.desc': 'Ваш заказ размещен. Спасибо за покупку в Smart Zone!',
+    'cart.total': 'Итого',
+    'cart.empty': 'Корзина пуста',
+    'cart.empty.desc': 'Добавьте товары!',
 
     'lang.en': 'English',
     'lang.ru': 'Русский',
@@ -188,12 +280,13 @@ const translations = {
     'nav.search': "Mahsulotlarni qidirish...",
     'nav.cart': 'Savat',
     'nav.menu': 'Menyu',
+    'nav.admin': 'Admin paneli',
 
     'hero.badge': '🔥 2026 yangi kolleksiya',
     'hero.title1': "AQLLI QURILMALAR.",
-    'hero.title2': 'MURASASIZ',
+    'hero.title2': 'SMART',
     'hero.title3': 'ZONA.',
-    'hero.desc': "Hayot tarzingizga muammosiz moslashadigan ilg'or texnologiyalarni kashf eting. Yuqori sifat, innovatsion dizayn, benuqson ishlash.",
+    'hero.desc': "Hayot tarzingizga muammosiz moslashadigan ilg'or texnologiyalarni harid qiling. Yuqori sifat, innovatsion dizayn, benuqson ishlash.",
     'hero.cta': "MAHSULOTLARNI KO'RISH",
 
     'products.title': 'Barcha mahsulotlar',
@@ -215,6 +308,18 @@ const translations = {
 
     'categories.title': 'Kategoriyalar',
 
+    'about.badge': "BIZ HAQIMIZDA",
+    'about.title': "2019 yildan beri premium texnologiyalar do'koni",
+    'about.tagline': "Ilg'or texnologiyalar va premium gadjetlar uchun ishonchli manzilingiz.",
+    'about.since': "2019 YILDAN BERI",
+    'about.description': "Smart Zone - bu sizga eng so'nggi va eng yaxshi aqlli texnologiyalarni taqdim etishga bag'ishlangan premium elektronika do'koni. Flagman smartfonlar va immersiv audio uskunalardan tortib, ilg'or taqiladigan qurilmalar va aqlli aksessuarlargacha - biz faqat eng yaxshisini tanlaymiz. Dunyo bo'ylab minglab mamnun mijozlar bilan biz haqiqiy mahsulotlar, raqobatbardosh narxlar va tezkor mijozlarni qo'llab-quvvatlash bilan faxrlanamiz. Innovatsiya - bu biz sotadigan narsa emas, balki biz kimligimizdir.",
+    'about.feature1.title': "Premium sifat kafolati",
+    'about.feature1.desc': "Har bir mahsulot qattiq sifat tekshiruvidan o'tadi, shuning uchun siz faqat haqiqiy, zavod muhrlangan buyumlarni to'liq kafolat bilan olasiz.",
+    'about.feature2.title': "Eng yaxshi narxlar",
+    'about.feature2.desc': "Biz bozorda eng raqobatbardosh narxlarni taklif qilish uchun vakolatli distribyutorlar bilan bevosita ishlaymiz.",
+    'about.feature3.title': "Tez yetkazib berish",
+    'about.feature3.desc': "Barcha buyurtmalar uchun real vaqt rejimida kuzatish bilan ekspress yetkazib berish. Ko'pgina yetkazib berishlar dunyo bo'ylab 2-3 ish kunida yetib boradi.",
+
     'why.title': 'NEGA AYNAN',
     'why.brand': 'SMART ZONE',
     'why.subtitle': "Har bir xaridingizda eng yaxshi tajribani taqdim etishga intilamiz.",
@@ -232,6 +337,31 @@ const translations = {
     'newsletter.desc': "Eksklyuziv chegirmalar va yangi mahsulotlar haqida to'g'ridan-to'g'ri pochtangizga oling.",
     'newsletter.placeholder': 'Email manzilingiz',
     'newsletter.cta': "Obuna bo'lish",
+
+    'support.title': "Yordam xizmati",
+    'support.name': 'Ismingiz',
+    'support.email': 'Email manzil',
+    'support.message': 'Xabaringiz',
+    'support.send': 'Yuborish',
+    'support.success': "Muvaffaqiyatli yuborildi!",
+    'support.success.desc': "Bizning jamoa 24 soat ichida siz bilan bog'lanadi.",
+    'support.close': 'Yopish',
+
+    'admin.title': 'Admin paneli',
+    'admin.tab.orders': 'Buyurtmalar',
+    'admin.tab.support': "Yordam",
+    'admin.tab.add': "Mahsulot qo'shish",
+    'admin.orders.empty': "Hali buyurtmalar yo'q",
+    'admin.orders.empty.desc': "Buyurtmalar mijozlar to'lovni amalga oshirgandan so'ng paydo bo'ladi.",
+    'admin.support.empty': "Xabarlar yo'q",
+    'admin.support.empty.desc': "Mijoz xabarlari bu yerda ko'rinadi.",
+    'admin.add.name': 'Mahsulot nomi',
+    'admin.add.price': 'Narxi ($)',
+    'admin.add.specs': "Xususiyatlari",
+    'admin.add.image': "Rasm URL (ixtiyoriy)",
+    'admin.add.cta': "Mahsulot qo'shish",
+    'admin.add.success': "Mahsulot muvaffaqiyatli qo'shildi! Do'konda ko'rinadi.",
+    'admin.new': 'Yangi',
 
     'footer.desc': "Premium aqlli qurilmalar va texnologik yechimlar uchun ishonchli manzilingiz. Innovatsiya va mukammallik uchrashuvi.",
     'footer.shop': 'Do\'kon',
@@ -257,7 +387,13 @@ const translations = {
     'bottom.products': 'Mahsulotlar',
     'bottom.search': 'Qidirish',
     'bottom.support': "Yordam",
-    'bottom.account': 'Akkaunt',
+
+    'cart.checkout': 'Rasmiylashtirish',
+    'cart.success': "Muvaffaqiyatli buyurtma qilindi!",
+    'cart.success.desc': "Buyurtmangiz qabul qilindi. Smart Zone'da xarid qilganingiz uchun rahmat!",
+    'cart.total': 'Jami',
+    'cart.empty': "Savatingiz bo'sh",
+    'cart.empty.desc': "Mahsulot qo'shing!",
 
     'lang.en': 'English',
     'lang.ru': 'Русский',

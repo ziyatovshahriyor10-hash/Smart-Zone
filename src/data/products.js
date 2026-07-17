@@ -81,7 +81,7 @@ const products = [
     name: { en: 'iPhone 15 Plus', ru: 'iPhone 15 Plus', uz: 'iPhone 15 Plus' },
     price: 799,
     oldPrice: 899,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-plus.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsTsL-V0muvUf0oRymltNPwUJnFFJmmYXAVQWX0CroXg&s=10',
     rating: 4,
     specs: { en: '6.7" OLED, A16, 128GB, 48MP', ru: '6.7" OLED, A16, 128ГБ, 48МП', uz: '6.7" OLED, A16, 128GB, 48MP' },
     color: '#f5e6cc'
@@ -105,7 +105,7 @@ const products = [
     name: { en: 'iPhone 14 Pro Max', ru: 'iPhone 14 Pro Max', uz: 'iPhone 14 Pro Max' },
     price: 899,
     oldPrice: 1099,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro-max.jpg',
+    image: '',
     rating: 5,
     specs: { en: '6.7" OLED, A16, 256GB, 48MP', ru: '6.7" OLED, A16, 256ГБ, 48МП', uz: '6.7" OLED, A16, 256GB, 48MP' },
     color: '#2d2d44'
@@ -129,7 +129,7 @@ const products = [
     name: { en: 'iPhone 14 Plus', ru: 'iPhone 14 Plus', uz: 'iPhone 14 Plus' },
     price: 699,
     oldPrice: 899,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-plus.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjAvguiOA54AVM7ern5eVHKdLPdn4uynJL8XJQzObEjw&s=10',
     rating: 4,
     specs: { en: '6.7" OLED, A15, 128GB, 12MP', ru: '6.7" OLED, A15, 128ГБ, 12МП', uz: '6.7" OLED, A15, 128GB, 12MP' },
     color: '#7b2d8e'
@@ -201,7 +201,7 @@ const products = [
     name: { en: 'iPhone SE (3rd Gen)', ru: 'iPhone SE (3-е пок.)', uz: 'iPhone SE (3-avlod)' },
     price: 429,
     oldPrice: 499,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-se-3.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl0RsJCew8bgFjp_typZdX2yPdAvOUH9Qb1xj3swMPlw&s=10',
     rating: 4,
     specs: { en: '4.7" LCD, A15, 64GB, 12MP', ru: '4.7" LCD, A15, 64ГБ, 12МП', uz: '4.7" LCD, A15, 64GB, 12MP' },
     color: '#e8d5c4'
@@ -245,19 +245,7 @@ const products = [
 
   // ═══════════════════════════════════════════════
   // SAMSUNG GALAXY - ALL MODELS
-  // ═══════════════════════════════════════════════
-  {
-    id: 'samsung-s24-ultra',
-    brand: 'samsung',
-    category: 'samsung',
-    name: { en: 'Galaxy S24 Ultra', ru: 'Galaxy S24 Ultra', uz: 'Galaxy S24 Ultra' },
-    price: 1199,
-    oldPrice: 1399,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra.jpg',
-    rating: 5,
-    specs: { en: '6.8" Dynamic AMOLED, SD 8 Gen 3, 256GB, 200MP', ru: '6.8" Dynamic AMOLED, SD 8 Gen 3, 256ГБ, 200МП', uz: '6.8" Dynamic AMOLED, SD 8 Gen 3, 256GB, 200MP' },
-    color: '#2c3e50'
-  },
+  // ═══════════════════════════════════════════
   {
     id: 'samsung-s24-plus',
     brand: 'samsung',
@@ -265,7 +253,7 @@ const products = [
     name: { en: 'Galaxy S24+', ru: 'Galaxy S24+', uz: 'Galaxy S24+' },
     price: 999,
     oldPrice: 1199,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-plus.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJYkXF0JWLLYD7C-LS8PsfbMERZZNtMmLh1wwh_OdWWw&s=10',
     rating: 5,
     specs: { en: '6.7" Dynamic AMOLED, Exynos 2400, 256GB, 50MP', ru: '6.7" Dynamic AMOLED, Exynos 2400, 256ГБ, 50МП', uz: '6.7" Dynamic AMOLED, Exynos 2400, 256GB, 50MP' },
     color: '#7b2d8e'
@@ -277,7 +265,7 @@ const products = [
     name: { en: 'Galaxy S24', ru: 'Galaxy S24', uz: 'Galaxy S24' },
     price: 799,
     oldPrice: 999,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5ncgkucRDU1RCA2Q_pIcpNgLd1jlq5F1Z03cZrUgtgg&s=10',
     rating: 5,
     specs: { en: '6.2" Dynamic AMOLED, Exynos 2400, 128GB, 50MP', ru: '6.2" Dynamic AMOLED, Exynos 2400, 128ГБ, 50МП', uz: '6.2" Dynamic AMOLED, Exynos 2400, 128GB, 50MP' },
     color: '#f5e6cc'
@@ -289,7 +277,7 @@ const products = [
     name: { en: 'Galaxy S23 Ultra', ru: 'Galaxy S23 Ultra', uz: 'Galaxy S23 Ultra' },
     price: 999,
     oldPrice: 1299,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-ultra.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0Bf1TeDQPHR9RFQI5rViga1NObuBd7iTAmF4qstIQRg&s=10',
     rating: 5,
     specs: { en: '6.8" Dynamic AMOLED, SD 8 Gen 2, 256GB, 200MP', ru: '6.8" Dynamic AMOLED, SD 8 Gen 2, 256ГБ, 200МП', uz: '6.8" Dynamic AMOLED, SD 8 Gen 2, 256GB, 200MP' },
     color: '#1a1a2e'
@@ -301,7 +289,7 @@ const products = [
     name: { en: 'Galaxy S23+', ru: 'Galaxy S23+', uz: 'Galaxy S23+' },
     price: 799,
     oldPrice: 999,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23-plus.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7KAHjTDYcep688vTWtmAUwbsrEtzLqxfcAmcXn52qUw&s',
     rating: 4,
     specs: { en: '6.6" Dynamic AMOLED, SD 8 Gen 2, 256GB, 50MP', ru: '6.6" Dynamic AMOLED, SD 8 Gen 2, 256ГБ, 50МП', uz: '6.6" Dynamic AMOLED, SD 8 Gen 2, 256GB, 50MP' },
     color: '#2c3e50'
@@ -313,7 +301,7 @@ const products = [
     name: { en: 'Galaxy S23', ru: 'Galaxy S23', uz: 'Galaxy S23' },
     price: 699,
     oldPrice: 899,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s23.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvKqOr3iqF6zL-kLeQcdVBrOBoA7uUipn8Z09Wrz6eSA&s=10',
     rating: 4,
     specs: { en: '6.1" Dynamic AMOLED, SD 8 Gen 2, 128GB, 50MP', ru: '6.1" Dynamic AMOLED, SD 8 Gen 2, 128ГБ, 50МП', uz: '6.1" Dynamic AMOLED, SD 8 Gen 2, 128GB, 50MP' },
     color: '#3498db'
@@ -337,7 +325,7 @@ const products = [
     name: { en: 'Galaxy S22 Ultra', ru: 'Galaxy S22 Ultra', uz: 'Galaxy S22 Ultra' },
     price: 749,
     oldPrice: 1199,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s22-ultra.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBwae_kyqMLdGXEs1ADfCBnu2xlJLqfN_WFS5BZEx1Dw&s=10',
     rating: 4,
     specs: { en: '6.8" Dynamic AMOLED, Exynos 2200, 128GB, 108MP', ru: '6.8" Dynamic AMOLED, Exynos 2200, 128ГБ, 108МП', uz: '6.8" Dynamic AMOLED, Exynos 2200, 128GB, 108MP' },
     color: '#1a1a2e'
@@ -349,7 +337,7 @@ const products = [
     name: { en: 'Galaxy S22+', ru: 'Galaxy S22+', uz: 'Galaxy S22+' },
     price: 599,
     oldPrice: 999,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s22-plus.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgRo8WRUGSAq2vj9QhPBJ5ixRKenx14DQj9e9e4iybbQ&s=10',
     rating: 4,
     specs: { en: '6.6" Dynamic AMOLED, Exynos 2200, 128GB, 50MP', ru: '6.6" Dynamic AMOLED, Exynos 2200, 128ГБ, 50МП', uz: '6.6" Dynamic AMOLED, Exynos 2200, 128GB, 50MP' },
     color: '#c0c0c0'
@@ -361,7 +349,7 @@ const products = [
     name: { en: 'Galaxy S22', ru: 'Galaxy S22', uz: 'Galaxy S22' },
     price: 499,
     oldPrice: 799,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s22.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5TXqTQj1W1Fanz0bGQQGF-_oFbQujmazL_jKJqlyhNg&s=10',
     rating: 4,
     specs: { en: '6.1" Dynamic AMOLED, Exynos 2200, 128GB, 50MP', ru: '6.1" Dynamic AMOLED, Exynos 2200, 128ГБ, 50МП', uz: '6.1" Dynamic AMOLED, Exynos 2200, 128GB, 50MP' },
     color: '#4a7c59'
@@ -373,7 +361,7 @@ const products = [
     name: { en: 'Galaxy Z Fold 6', ru: 'Galaxy Z Fold 6', uz: 'Galaxy Z Fold 6' },
     price: 1899,
     oldPrice: 2099,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-z-fold6.jpg',
+    image: '',
     rating: 5,
     specs: { en: '7.6" Foldable, SD 8 Gen 3, 512GB, 50MP', ru: '7.6" Складной, SD 8 Gen 3, 512ГБ, 50МП', uz: '7.6" Buklanuvchi, SD 8 Gen 3, 512GB, 50MP' },
     color: '#2c3e50'
@@ -457,7 +445,7 @@ const products = [
     name: { en: 'Galaxy A15', ru: 'Galaxy A15', uz: 'Galaxy A15' },
     price: 199,
     oldPrice: 249,
-    image: 'https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a15.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbL5NmdDdAYuCCJV5ygUckT4LxViV51mmtK4RwOE_tVw&s=10',
     rating: 4,
     specs: { en: '6.5" Super AMOLED, Helio G99, 128GB, 50MP', ru: '6.5" Super AMOLED, Helio G99, 128ГБ, 50МП', uz: '6.5" Super AMOLED, Helio G99, 128GB, 50MP' },
     color: '#2d2d44'
@@ -817,7 +805,7 @@ const products = [
     name: { en: 'Xiaomi Buds 5 Pro', ru: 'Xiaomi Buds 5 Pro', uz: 'Xiaomi Buds 5 Pro' },
     price: 179,
     oldPrice: 199,
-    image: 'https://i01.appmifile.com/v1/MI_18455B3E4DA706226CF7535A58E875F0267/pms_681009263.80561639!400x400.jpg',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSu99K-oYQxZTR-IpReN8s_B9h1c5CjXAIaqft2UoYAQ&s=10',
     rating: 4,
     specs: { en: 'ANC, Hi-Fi, Dual Drivers, LDAC', ru: 'Шумоподавление, Hi-Fi, LDAC', uz: 'Shovqin o\'chirish, Hi-Fi, LDAC' },
     color: '#ffffff'
@@ -881,7 +869,7 @@ const products = [
     name: { en: 'Sony SRS-XB100', ru: 'Sony SRS-XB100', uz: 'Sony SRS-XB100' },
     price: 59,
     oldPrice: 69,
-    image: 'https://www.sony.co.in/image/5d09f5b5016f641e7e2ac14e7856e7fa?fmt=pjpeg&wid=400',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrq1wY4-jRTj0LRIQdlb9iZqnj-aAtw8x-Ze8iiN9AsA&s=10',
     rating: 4,
     specs: { en: '16h, IP67, Bluetooth 5.3, Portable', ru: '16ч, IP67, Bluetooth 5.3', uz: '16 soat, IP67, Bluetooth 5.3' },
     color: '#3498db'

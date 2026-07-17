@@ -1,6 +1,11 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { t } from './i18n';
-import products, { categories, brands } from './data/products';
+import { categories, brands } from './data/products';
+import { useApp } from './store/AppContext';
+import { getCuratedProductImage } from './data/productImages';
+import AboutSection from './components/AboutSection';
+import SupportModal from './components/SupportModal';
+import AdminPanel from './components/AdminPanel';
 
 /* ═════════════════════════════════════════════════════
    SVG ICONS
@@ -22,8 +27,8 @@ const ChevronRight = () => (
 const StarIcon = ({ filled = true, half = false }) => {
   if (half) return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFD700" strokeWidth="1.5">
-      <defs><linearGradient id="halfStar"><stop offset="50%" stopColor="#FFD700"/><stop offset="50%" stopColor="transparent"/></linearGradient></defs>
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#halfStar)" stroke="#FFD700" strokeWidth="1.5"/>
+      <defs><linearGradient id="halfStar"><stop offset="50%" stopColor="#FFD700" /><stop offset="50%" stopColor="transparent" /></linearGradient></defs>
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#halfStar)" stroke="#FFD700" strokeWidth="1.5" />
     </svg>
   );
   return (
@@ -78,6 +83,11 @@ const QualifiedSupportIcon = () => (
 );
 const GridIcon = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>);
 const TrashIcon = () => (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>);
+const AdminIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
+  </svg>
+);
 
 /* ═════════════════════════════════════════════════════
    STAR RATING
@@ -93,9 +103,10 @@ const StarRating = ({ rating }) => (
 /* ═════════════════════════════════════════════════════
    PRODUCT CARD
    ═════════════════════════════════════════════════════ */
-const ProductCard = ({ product, lang, onAddToCart, onViewDetails }) => {
+const ProductCard = ({ product, lang, onAddToCart }) => {
   const [imgError, setImgError] = useState(false);
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
+  const curatedImage = getCuratedProductImage(product);
 
   return (
     <div className="group bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
@@ -104,7 +115,7 @@ const ProductCard = ({ product, lang, onAddToCart, onViewDetails }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-white/40 to-transparent pointer-events-none z-10" />
         {!imgError ? (
           <img
-            src={product.image}
+            src={curatedImage}
             alt={product.name[lang]}
             className="max-h-36 max-w-full object-contain transition-transform duration-500 group-hover:scale-110"
             loading="lazy"
@@ -254,7 +265,7 @@ const CartItemImg = ({ src, alt }) => {
   );
 };
 
-const CartSidebar = ({ cart, setCart, lang, isOpen, setIsOpen }) => {
+const CartSidebar = ({ cart, setCart, lang, isOpen, setIsOpen, onCheckout }) => {
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
 
@@ -288,8 +299,8 @@ const CartSidebar = ({ cart, setCart, lang, isOpen, setIsOpen }) => {
                   <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
                   <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
                 </svg>
-                <p className="text-sm font-medium">{lang === 'en' ? 'Your cart is empty' : lang === 'ru' ? 'Корзина пуста' : 'Savatingiz bo\'sh'}</p>
-                <p className="text-xs mt-1">{lang === 'en' ? 'Add some products!' : lang === 'ru' ? 'Добавьте товары!' : 'Mahsulot qo\'shing!'}</p>
+                <p className="text-sm font-medium">{t(lang, 'cart.empty')}</p>
+                <p className="text-xs mt-1">{t(lang, 'cart.empty.desc')}</p>
               </div>
             ) : (
               cart.map(item => (
@@ -318,11 +329,15 @@ const CartSidebar = ({ cart, setCart, lang, isOpen, setIsOpen }) => {
           {cart.length > 0 && (
             <div className="border-t border-gray-100 px-5 py-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600 font-medium">{lang === 'en' ? 'Total' : lang === 'ru' ? 'Итого' : 'Jami'}:</span>
+                <span className="text-sm text-gray-600 font-medium">{t(lang, 'cart.total')}:</span>
                 <span className="text-xl font-extrabold text-[#003366]">${total.toFixed(2)}</span>
               </div>
-              <button type="button" className="w-full bg-[#003366] hover:bg-[#00254d] text-white font-bold text-sm py-3 rounded-xl transition-all active:scale-95 shadow-lg">
-                {lang === 'en' ? 'Checkout' : lang === 'ru' ? 'Оформить заказ' : 'Rasmiylashtirish'}
+              <button
+                type="button"
+                onClick={onCheckout}
+                className="w-full bg-[#003366] hover:bg-[#00254d] text-white font-bold text-sm py-3 rounded-xl transition-all active:scale-95 shadow-lg"
+              >
+                {t(lang, 'cart.checkout')}
               </button>
             </div>
           )}
@@ -333,33 +348,244 @@ const CartSidebar = ({ cart, setCart, lang, isOpen, setIsOpen }) => {
 };
 
 /* ═════════════════════════════════════════════════════
+   CHECKOUT SUCCESS MODAL
+   ═════════════════════════════════════════════════════ */
+const CheckoutSuccessModal = ({ isOpen, onClose, lang }) => {
+  if (!isOpen) return null;
+  return (
+    <>
+      <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60]" onClick={onClose} />
+      <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8 text-center animate-modal-in">
+          <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-5 animate-bounce-in">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h3 className="text-2xl font-bold text-[#003366] mb-3">{t(lang, 'cart.success')}</h3>
+          <p className="text-gray-500 text-sm mb-6 leading-relaxed">{t(lang, 'cart.success.desc')}</p>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-8 py-3 bg-[#00CED1] hover:bg-[#00B8BF] text-white font-bold text-sm rounded-xl transition-all active:scale-95 shadow-md shadow-[#00CED1]/20"
+          >
+            {t(lang, 'support.close')}
+          </button>
+        </div>
+      </div>
+    </>
+  );
+};
+
+/* ═════════════════════════════════════════════════════
+   ADMIN LOGIN MODAL
+   ═════════════════════════════════════════════════════ */
+const AdminLoginModal = ({ isOpen, onClose, onLoginSuccess, lang }) => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError('');
+    if (username === '1373702' && password === '05419') {
+      setUsername('');
+      setPassword('');
+      onLoginSuccess();
+    } else {
+      setError(
+        lang === 'en' ? 'Invalid credentials' :
+        lang === 'ru' ? 'Неверный логин или пароль' :
+        "Noto'g'ri login yoki parol"
+      );
+    }
+  };
+
+  return (
+    <>
+      <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-[70]" onClick={onClose} />
+      <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden animate-modal-in">
+          {/* Header */}
+          <div className="bg-gradient-to-r from-[#003366] to-[#001a33] px-6 py-5 text-center">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00CED1] to-[#4169E1] flex items-center justify-center mx-auto mb-3 shadow-lg shadow-[#00CED1]/30">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
+                <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
+              </svg>
+            </div>
+            <h2 className="text-white font-bold text-lg">
+              {lang === 'en' ? 'Admin Access' : lang === 'ru' ? 'Доступ администратора' : "Admin kirish"}
+            </h2>
+            <p className="text-gray-400 text-xs mt-1">
+              {lang === 'en' ? 'Enter your credentials to continue' : lang === 'ru' ? 'Введите данные для входа' : "Kirish uchun ma'lumotlaringizni kiriting"}
+            </p>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                {lang === 'en' ? 'Username' : lang === 'ru' ? 'Имя пользователя' : "Foydalanuvchi nomi"}
+              </label>
+              <div className="relative">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" className="absolute left-3 top-1/2 -translate-y-1/2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
+                </svg>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={e => { setUsername(e.target.value); setError(''); }}
+                  autoFocus
+                  placeholder={lang === 'en' ? 'Enter username' : lang === 'ru' ? 'Введите имя' : "Loginni kiriting"}
+                  className="w-full pl-9 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#00CED1]/30 focus:border-[#00CED1] transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-gray-600 mb-1.5">
+                {lang === 'en' ? 'Password' : lang === 'ru' ? 'Пароль' : "Parol"}
+              </label>
+              <div className="relative">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" strokeWidth="2" strokeLinecap="round" className="absolute left-3 top-1/2 -translate-y-1/2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={e => { setPassword(e.target.value); setError(''); }}
+                  placeholder={lang === 'en' ? 'Enter password' : lang === 'ru' ? 'Введите пароль' : "Parolni kiriting"}
+                  className="w-full pl-9 pr-11 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#00CED1]/30 focus:border-[#00CED1] transition-all"
+                />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+                  {showPassword ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {error && (
+              <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-xs font-medium text-red-600 animate-shake">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="flex-shrink-0">
+                  <circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" />
+                </svg>
+                <span>{error}</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="w-full py-3 bg-gradient-to-r from-[#00CED1] to-[#4169E1] hover:from-[#00B8BF] hover:to-[#3658C9] text-white font-bold text-sm rounded-xl transition-all active:scale-95 shadow-md shadow-[#00CED1]/20 flex items-center justify-center gap-2"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              {lang === 'en' ? 'Sign In' : lang === 'ru' ? 'Войти' : "Kirish"}
+            </button>
+          </form>
+
+          {/* Footer hint */}
+          <div className="px-6 pb-5 text-center">
+            <p className="text-[10px] text-gray-400">
+              {lang === 'en' ? 'Hint: Default credentials in source code' : lang === 'ru' ? 'Подсказка: данные по умолчанию в исходном коде' : "Maslahat: standart ma'lumotlar kod ichida"}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          20%, 60% { transform: translateX(-4px); }
+          40%, 80% { transform: translateX(4px); }
+        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
+      `}</style>
+    </>
+  );
+};
+
+/* ═════════════════════════════════════════════════════
    MAIN APP
    ═════════════════════════════════════════════════════ */
 const App = () => {
+  const { products, cart, setCart, addToCart, cartCount, setOrders } = useApp();
   const [lang, setLang] = useState('en');
   const [langOpen, setLangOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [sortBy, setSortBy] = useState('newest');
   const [showMobileMenu, setShowMobileMenu] = useState(false);
-  const [showMobileCat, setShowMobileCat] = useState(false);
-  const [addedId, setAddedId] = useState(null);
+  const [supportOpen, setSupportOpen] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [adminLoginOpen, setAdminLoginOpen] = useState(false);
+  const [adminAuthenticated, setAdminAuthenticated] = useState(false);
+  const [checkoutSuccessOpen, setCheckoutSuccessOpen] = useState(false);
+
+  const logoClickRef = useRef(0);
+  const logoClickTimerRef = useRef(null);
+
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    logoClickRef.current += 1;
+    if (logoClickRef.current >= 3) {
+      logoClickRef.current = 0;
+      clearTimeout(logoClickTimerRef.current);
+      setAdminLoginOpen(true);
+      return;
+    }
+    clearTimeout(logoClickTimerRef.current);
+    logoClickTimerRef.current = setTimeout(() => { logoClickRef.current = 0; }, 2000);
+  };
+
+  const handleOpenAdminLogin = () => {
+    setAdminLoginOpen(true);
+  };
+
+  const handleAdminLoginSuccess = () => {
+    setAdminAuthenticated(true);
+    setAdminLoginOpen(false);
+    setAdminOpen(true);
+  };
+
+  const handleAdminPanelClose = (val) => {
+    setAdminOpen(val);
+    if (!val) {
+      setAdminAuthenticated(false);
+    }
+  };
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
-  const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const handleAddToCart = useCallback((product) => {
+    addToCart(product);
+  }, [addToCart]);
 
-  const addToCart = (product) => {
-    setCart(prev => {
-      const existing = prev.find(item => item.id === product.id);
-      if (existing) return prev.map(item => item.id === product.id ? { ...item, qty: item.qty + 1 } : item);
-      return [...prev, { ...product, qty: 1 }];
-    });
-    setAddedId(product.id);
-    setTimeout(() => setAddedId(null), 800);
-  };
+  const handleCheckout = useCallback(() => {
+    if (cart.length === 0) return;
+    const order = {
+      id: Date.now(),
+      items: [...cart],
+      total: cart.reduce((sum, item) => sum + item.price * item.qty, 0),
+      date: new Date().toISOString(),
+    };
+    setOrders(prev => [...prev, order]);
+    setCart([]);
+    setCartOpen(false);
+    setCheckoutSuccessOpen(true);
+  }, [cart, setCart, setOrders]);
 
   const filteredProducts = useMemo(() => {
     let result = [...products];
@@ -368,11 +594,11 @@ const App = () => {
     }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      result = result.filter(p => 
+      result = result.filter(p =>
         p.name.en.toLowerCase().includes(q) ||
         p.name.ru.toLowerCase().includes(q) ||
         p.name.uz.toLowerCase().includes(q) ||
-        p.brand.toLowerCase().includes(q) ||
+        (p.brand || '').toLowerCase().includes(q) ||
         p.specs.en.toLowerCase().includes(q)
       );
     }
@@ -383,7 +609,7 @@ const App = () => {
       default: result.sort((a, b) => a.id < b.id ? 1 : -1); break;
     }
     return result;
-  }, [activeCategory, searchQuery, sortBy]);
+  }, [activeCategory, searchQuery, sortBy, products]);
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans overflow-x-hidden relative">
@@ -397,25 +623,38 @@ const App = () => {
             <button type="button" onClick={() => setShowMobileMenu(!showMobileMenu)} className="md:hidden p-1.5 text-gray-600 hover:text-[#00CED1] transition-colors">
               <MenuIcon />
             </button>
-            {/* Logo */}
-            <a href="#" className="flex items-center gap-1.5 flex-shrink-0">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#00CED1] to-[#003366] flex items-center justify-center shadow-md shadow-[#00CED1]/20">
+            {/* Logo - click 3 times for admin login */}
+            <button type="button" onClick={handleLogoClick} className="flex items-center gap-1.5 flex-shrink-0 cursor-pointer group">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#00CED1] to-[#003366] flex items-center justify-center shadow-md shadow-[#00CED1]/20 group-hover:shadow-lg group-hover:shadow-[#00CED1]/30 transition-all">
                 <span className="text-white text-xs font-bold">SZ</span>
               </div>
               <span className="text-base font-bold text-[#003366] tracking-tight">SMART<span className="text-[#00CED1]">ZONE</span></span>
-            </a>
+            </button>
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center gap-5 ml-6">
               <a href="#" className="text-sm font-medium text-[#003366] hover:text-[#00CED1] transition-colors">{t(lang, 'nav.home')}</a>
               <button type="button" onClick={() => { setActiveCategory('all'); window.scrollTo({ top: document.getElementById('products')?.offsetTop - 80, behavior: 'smooth' }); }} className="text-sm font-medium text-gray-500 hover:text-[#00CED1] transition-colors">{t(lang, 'nav.products')}</button>
-              <a href="#" className="text-sm font-medium text-gray-500 hover:text-[#00CED1] transition-colors">{t(lang, 'nav.about')}</a>
-              <a href="#" className="text-sm font-medium text-gray-500 hover:text-[#00CED1] transition-colors">{t(lang, 'nav.support')}</a>
+              <button type="button" onClick={() => { document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); }} className="text-sm font-medium text-gray-500 hover:text-[#00CED1] transition-colors">{t(lang, 'nav.about')}</button>
+              <button type="button" onClick={() => setSupportOpen(true)} className="text-sm font-medium text-gray-500 hover:text-[#00CED1] transition-colors">{t(lang, 'nav.support')}</button>
+              <button type="button" onClick={handleOpenAdminLogin} className="text-sm font-medium text-gray-500 hover:text-[#00CED1] transition-colors flex items-center gap-1">
+                <AdminIcon />
+                <span className="hidden lg:inline">{t(lang, 'nav.admin')}</span>
+              </button>
             </nav>
           </div>
 
           <div className="flex items-center gap-2 md:gap-3">
             {/* Language Switcher */}
             <LanguageSwitcher lang={lang} setLang={setLang} isOpen={langOpen} setIsOpen={setLangOpen} />
+            {/* Admin Button (Desktop) */}
+            <button
+              type="button"
+              onClick={handleOpenAdminLogin}
+              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200 transition-all text-xs text-gray-600 hover:text-[#00CED1]"
+            >
+              <AdminIcon />
+              <span className="hidden lg:inline">{t(lang, 'nav.admin')}</span>
+            </button>
             {/* Desktop Search */}
             <div className="hidden sm:flex items-center bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5 focus-within:ring-2 focus-within:ring-[#00CED1]/30 focus-within:border-[#00CED1] transition-all">
               <SearchIcon />
@@ -447,8 +686,9 @@ const App = () => {
         {showMobileMenu && (
           <div className="md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-2">
             <button type="button" onClick={() => { setActiveCategory('all'); setShowMobileMenu(false); window.scrollTo({ top: document.getElementById('products')?.offsetTop - 80, behavior: 'smooth' }); }} className="block w-full text-left text-sm font-medium text-[#003366] py-1.5">{t(lang, 'nav.products')}</button>
-            <a href="#" className="block text-sm font-medium text-gray-500 py-1.5">{t(lang, 'nav.about')}</a>
-            <a href="#" className="block text-sm font-medium text-gray-500 py-1.5">{t(lang, 'nav.support')}</a>
+            <button type="button" onClick={() => { setShowMobileMenu(false); document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); }} className="block w-full text-left text-sm font-medium text-gray-500 py-1.5">{t(lang, 'nav.about')}</button>
+            <button type="button" onClick={() => { setShowMobileMenu(false); setSupportOpen(true); }} className="block w-full text-left text-sm font-medium text-gray-500 py-1.5">{t(lang, 'nav.support')}</button>
+            <button type="button" onClick={() => { setShowMobileMenu(false); handleOpenAdminLogin(); }} className="block w-full text-left text-sm font-medium text-gray-500 py-1.5 flex items-center gap-2">{t(lang, 'nav.admin')}</button>
           </div>
         )}
       </header>
@@ -485,7 +725,7 @@ const App = () => {
                 <div className="absolute inset-0 opacity-20">
                   <svg className="w-full h-full" viewBox="0 0 400 300">
                     <pattern id="hg" width="40" height="40" patternUnits="userSpaceOnUse">
-                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00CED1" strokeWidth="0.5" opacity="0.3"/>
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00CED1" strokeWidth="0.5" opacity="0.3" />
                     </pattern>
                     <rect width="100%" height="100%" fill="url(#hg)" />
                   </svg>
@@ -515,8 +755,8 @@ const App = () => {
                     </div>
                   </div>
                   <div className="flex gap-1.5 mt-1">
-                    {[1,2,3].map(i => (
-                      <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#00CED1]/60 animate-bounce" style={{ animationDelay: `${i*0.3}s`, animationDuration: '1.5s' }} />
+                    {[1, 2, 3].map(i => (
+                      <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#00CED1]/60 animate-bounce" style={{ animationDelay: `${i * 0.3}s`, animationDuration: '1.5s' }} />
                     ))}
                   </div>
                   <div className="w-3/4 h-2 bg-gradient-to-r from-transparent via-[#00CED1]/30 to-transparent rounded-full blur-sm" />
@@ -535,18 +775,16 @@ const App = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${
-                  activeCategory === cat.id
-                    ? 'bg-[#003366] text-white shadow-md shadow-[#003366]/20'
-                    : 'bg-white text-gray-600 border border-gray-200 hover:border-[#00CED1]/30 hover:text-[#00CED1] hover:shadow-sm'
-                }`}
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 flex-shrink-0 ${activeCategory === cat.id
+                  ? 'bg-[#003366] text-white shadow-md shadow-[#003366]/20'
+                  : 'bg-white text-gray-600 border border-gray-200 hover:border-[#00CED1]/30 hover:text-[#00CED1] hover:shadow-sm'
+                  }`}
               >
                 {cat.icon && <span className="text-sm">{cat.icon}</span>}
                 <span>{cat.label[lang]}</span>
                 {cat.count && (
-                  <span className={`ml-1 text-[10px] px-1.5 py-0.5 rounded-full ${
-                    activeCategory === cat.id ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
-                  }`}>
+                  <span className={`ml-1 text-[10px] px-1.5 py-0.5 rounded-full ${activeCategory === cat.id ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
+                    }`}>
                     {cat.count}
                   </span>
                 )}
@@ -596,11 +834,14 @@ const App = () => {
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
               {filteredProducts.map(product => (
-                <ProductCard key={product.id} product={product} lang={lang} onAddToCart={addToCart} onViewDetails={null} />
+                <ProductCard key={product.id} product={product} lang={lang} onAddToCart={handleAddToCart} />
               ))}
             </div>
           )}
         </section>
+
+        {/* ═══ ABOUT US SECTION ═══ */}
+        <AboutSection lang={lang} />
 
         {/* ═══ WHY CHOOSE US ═══ */}
         <section className="max-w-[1440px] mx-auto px-4 md:px-6 py-8">
@@ -640,7 +881,7 @@ const App = () => {
               <div className="text-3xl mb-2">💬</div>
               <p className="text-white/90 text-sm italic mb-3 leading-relaxed max-w-lg mx-auto">{t(lang, 'testimonial.text')}</p>
               <div className="flex items-center justify-center gap-0.5 mb-1">
-                {[1,2,3,4,5].map(s => <StarIcon key={s} />)}
+                {[1, 2, 3, 4, 5].map(s => <StarIcon key={s} />)}
               </div>
               <p className="text-[#00CED1] text-xs font-semibold">{t(lang, 'testimonial.author')}</p>
             </div>
@@ -724,41 +965,56 @@ const App = () => {
         </div>
       </footer>
 
-      {/* ═══ BOTTOM NAV ═══ */}
+      {/* ═══ BOTTOM NAV (Account menu removed) ═══ */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#001A33]/95 backdrop-blur-lg border-t border-white/10 safe-bottom">
         <div className="flex items-center justify-around py-2 px-2 max-w-[1440px] mx-auto">
           {[
-            { icon: <GridIcon />, label: t(lang, 'bottom.products'), active: true, onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }), ariaLabel: t(lang, 'bottom.products') },
-            { icon: <SearchIcon />, label: t(lang, 'bottom.search'), active: false, onClick: () => document.querySelector('input')?.focus(), ariaLabel: t(lang, 'bottom.search') },
-            { icon: <CartIcon />, label: t(lang, 'nav.cart'), active: false, onClick: () => setCartOpen(true), badge: cartCount, ariaLabel: t(lang, 'nav.cart') },
-            { icon: (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
-              </svg>
-            ), label: t(lang, 'bottom.account'), active: false, ariaLabel: t(lang, 'bottom.account') },
+            { icon: <GridIcon />, label: t(lang, 'bottom.products'), onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }), ariaLabel: t(lang, 'bottom.products') },
+            { icon: <SearchIcon />, label: t(lang, 'bottom.search'), onClick: () => document.querySelector('input')?.focus(), ariaLabel: t(lang, 'bottom.search') },
+            { icon: <CartIcon />, label: t(lang, 'nav.cart'), onClick: () => setCartOpen(true), badge: cartCount, ariaLabel: t(lang, 'nav.cart') },
+            { icon: <AdminIcon />, label: t(lang, 'nav.admin'), onClick: handleOpenAdminLogin, ariaLabel: t(lang, 'nav.admin') },
           ].map((item, i) => (
             <button key={i} type="button" onClick={item.onClick} aria-label={item.ariaLabel} className={`flex flex-col items-center gap-0.5 px-3 py-1 transition-all duration-200 relative ${item.active ? 'text-[#00CED1]' : 'text-white/50 hover:text-white/80'}`}>
               <div className="relative">
                 {item.icon}
-                {item.badge > 0 && <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-[#00CED1] text-white text-[8px] font-bold rounded-full flex items-center justify-center">{item.badge}</span>}
+                {item.badge > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-[#00CED1] text-white text-[7px] font-bold rounded-full flex items-center justify-center shadow-md">
+                    {item.badge}
+                  </span>
+                )}
               </div>
-              <span className="text-[10px] font-medium">{item.label}</span>
-              {item.active && <span className="w-1 h-1 rounded-full bg-[#00CED1] mt-0.5" />}
+              <span className="text-[9px] font-medium">{item.label}</span>
             </button>
           ))}
         </div>
       </nav>
 
-      {/* ═══ CART SIDEBAR ═══ */}
-      <CartSidebar cart={cart} setCart={setCart} lang={lang} isOpen={cartOpen} setIsOpen={setCartOpen} />
+      {/* ═══ MODALS ═══ */}
+      <CartSidebar cart={cart} setCart={setCart} lang={lang} isOpen={cartOpen} setIsOpen={setCartOpen} onCheckout={handleCheckout} />
+      <AdminLoginModal
+        isOpen={adminLoginOpen}
+        onClose={() => setAdminLoginOpen(false)}
+        onLoginSuccess={handleAdminLoginSuccess}
+        lang={lang}
+      />
+      <SupportModal lang={lang} isOpen={supportOpen} setIsOpen={setSupportOpen} />
+      <AdminPanel lang={lang} isOpen={adminOpen} setIsOpen={handleAdminPanelClose} />
+      <CheckoutSuccessModal isOpen={checkoutSuccessOpen} onClose={() => setCheckoutSuccessOpen(false)} lang={lang} />
 
-      {/* ═══ ADD TO CART TOAST ═══ */}
-      {addedId && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#003366] text-white px-5 py-2.5 rounded-full text-xs font-semibold shadow-2xl animate-slide-up flex items-center gap-2" style={{ left: '50%' }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00CED1" strokeWidth="2.5"><polyline points="20 6 9 17 4 12" /></svg>
-          {lang === 'en' ? 'Added to cart!' : lang === 'ru' ? 'Добавлено в корзину!' : 'Savatga qo\'shildi!'}
-        </div>
-      )}
+      {/* Reusable modal animations */}
+      <style>{`
+        @keyframes modal-in {
+          from { opacity: 0; transform: scale(0.9) translateY(20px); }
+          to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes bounce-in {
+          0% { transform: scale(0); }
+          50% { transform: scale(1.15); }
+          100% { transform: scale(1); }
+        }
+        .animate-modal-in { animation: modal-in 0.3s ease-out; }
+        .animate-bounce-in { animation: bounce-in 0.5s ease-out; }
+      `}</style>
     </div>
   );
 };
